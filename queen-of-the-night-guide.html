@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Queen of the Night – Planting Guide | garden_of_green</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d1a0e;
+    --card: #122014;
+    --accent: #4caf6e;
+    --gold: #c8a84b;
+    --text: #e8f0e9;
+    --muted: #7a9c7e;
+    --border: #1e3522;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 300;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* ── Background texture ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 40% at 80% 10%, rgba(76,175,110,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 60% at 10% 90%, rgba(76,175,110,0.05) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .page {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 40px 24px 60px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── Header / Branding ── */
+  .brand-bar {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 36px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .pixel-plant {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    image-rendering: pixelated;
+    overflow: hidden;
+  }
+
+  /* Pixel art plant via CSS */
+  .pixel-canvas {
+    width: 40px;
+    height: 40px;
+    image-rendering: pixelated;
+  }
+
+  .brand-info h1 {
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 500;
+    font-size: 1.25rem;
+    color: var(--accent);
+    letter-spacing: 0.02em;
+  }
+
+  .brand-info p {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .stars {
+    color: var(--gold);
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+  }
+
+  /* ── Hero ── */
+  .hero {
+    text-align: center;
+    padding: 48px 0 40px;
+    position: relative;
+  }
+
+  .hero-label {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid rgba(76,175,110,0.35);
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 20px;
+  }
+
+  .hero h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 600;
+    line-height: 1.15;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+
+  .hero h2 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero .latin {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 0.95rem;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+
+  .divider {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 32px 0;
+  }
+
+  .divider::before,
+  .divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+
+  .divider span {
+    color: var(--accent);
+    font-size: 1.1rem;
+  }
+
+  /* ── Intro box ── */
+  .intro-box {
+    background: linear-gradient(135deg, rgba(76,175,110,0.08), rgba(76,175,110,0.03));
+    border: 1px solid rgba(76,175,110,0.2);
+    border-radius: 12px;
+    padding: 24px 28px;
+    margin-bottom: 36px;
+    font-size: 0.95rem;
+    color: #c8deca;
+  }
+
+  /* ── Section cards ── */
+  .section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px 28px 24px;
+    margin-bottom: 20px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+  }
+
+  .section-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: rgba(76,175,110,0.12);
+    border: 1px solid rgba(76,175,110,0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+    flex-shrink: 0;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #fff;
+  }
+
+  .section-title small {
+    display: block;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 400;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-top: 1px;
+  }
+
+  /* Steps */
+  .steps {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .step {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  .step-num {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: rgba(76,175,110,0.15);
+    border: 1px solid rgba(76,175,110,0.3);
+    color: var(--accent);
+    font-size: 0.8rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .step p {
+    font-size: 0.93rem;
+    color: #c8deca;
+  }
+
+  .step strong {
+    color: #fff;
+    font-weight: 500;
+  }
+
+  /* Water schedule */
+  .water-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .water-card {
+    background: rgba(76,175,110,0.06);
+    border: 1px solid rgba(76,175,110,0.15);
+    border-radius: 10px;
+    padding: 16px;
+  }
+
+  .water-card .season {
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+
+  .water-card .freq {
+    font-size: 1rem;
+    color: #fff;
+    font-weight: 500;
+  }
+
+  .water-card .detail {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+
+  /* Tip pills */
+  .tip-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .tip {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 0.9rem;
+    color: #c8deca;
+  }
+
+  .tip::before {
+    content: '✦';
+    color: var(--accent);
+    font-size: 0.6rem;
+    margin-top: 5px;
+    flex-shrink: 0;
+  }
+
+  .tip strong {
+    color: #fff;
+    font-weight: 500;
+  }
+
+  /* ── Warning banner ── */
+  .warning {
+    background: rgba(200, 168, 75, 0.07);
+    border: 1px solid rgba(200,168,75,0.25);
+    border-radius: 10px;
+    padding: 14px 18px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    font-size: 0.88rem;
+    color: #d4bb72;
+    margin-top: 20px;
+  }
+
+  .warning span { font-size: 1rem; }
+
+  /* ── Thank you footer ── */
+  .thank-you {
+    text-align: center;
+    padding: 44px 24px 32px;
+    margin-top: 16px;
+  }
+
+  .thank-you .moon {
+    font-size: 2.5rem;
+    display: block;
+    margin-bottom: 16px;
+    filter: drop-shadow(0 0 12px rgba(76,175,110,0.4));
+  }
+
+  .thank-you h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    font-style: italic;
+    color: #fff;
+    margin-bottom: 12px;
+  }
+
+  .thank-you p {
+    font-size: 0.93rem;
+    color: var(--muted);
+    max-width: 480px;
+    margin: 0 auto 24px;
+    line-height: 1.8;
+  }
+
+  a.review-cta {
+    text-decoration: none;
+  }
+
+  .review-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, var(--accent), #2e7d4a);
+    color: #fff;
+    font-weight: 500;
+    font-size: 0.9rem;
+    padding: 12px 28px;
+    border-radius: 30px;
+    letter-spacing: 0.03em;
+    margin-bottom: 24px;
+  }
+
+  .footer-brand {
+    font-size: 0.78rem;
+    color: rgba(122,156,126,0.6);
+    margin-top: 20px;
+    border-top: 1px solid var(--border);
+    padding-top: 20px;
+  }
+
+  .footer-brand strong {
+    color: var(--accent);
+  }
+
+  @media print {
+    body { background: white; color: #111; }
+    .page { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- Brand bar -->
+  <div class="brand-bar">
+    <div class="pixel-plant">
+      <svg class="pixel-canvas" viewBox="0 0 10 10" xmlns="http://www.w3.org/2000/svg" style="image-rendering:pixelated">
+        <!-- pot -->
+        <rect x="3" y="7" width="4" height="3" fill="#8B4513"/>
+        <rect x="2" y="6" width="6" height="1" fill="#A0522D"/>
+        <!-- stem -->
+        <rect x="4" y="3" width="1" height="4" fill="#2d6a2d"/>
+        <rect x="5" y="4" width="1" height="3" fill="#2d6a2d"/>
+        <!-- leaves -->
+        <rect x="2" y="2" width="2" height="2" fill="#4caf50"/>
+        <rect x="1" y="1" width="2" height="1" fill="#66bb6a"/>
+        <rect x="5" y="1" width="2" height="2" fill="#4caf50"/>
+        <rect x="6" y="0" width="2" height="2" fill="#66bb6a"/>
+        <rect x="4" y="3" width="2" height="1" fill="#81c784"/>
+      </svg>
+    </div>
+    <div class="brand-info">
+      <h1>garden_of_green</h1>
+      <div class="stars">★★★★★</div>
+      <p>100% positive feedback · eBay Seller</p>
+    </div>
+  </div>
+
+  <!-- Hero -->
+  <div class="hero">
+    <div class="hero-label">Care Guide Included With Your Purchase</div>
+    <h2>Queen of the <em>Night</em></h2>
+    <p class="latin">Epiphyllum hookeri · Night-Blooming Cactus</p>
+  </div>
+
+  <div class="divider"><span>❧</span></div>
+
+  <!-- Intro -->
+  <div class="intro-box">
+    Your order includes <strong>2× rooted Epiphyllum Queen of the Night stems.</strong> These are epiphytic cacti — meaning they grow on other plants in the wild, not in the ground. They love bright indirect light, excellent drainage, and occasional deep watering. Follow this guide and they will reward you with dramatic, fragrant blooms — typically at night, once or twice per year.
+  </div>
+
+  <!-- Step 1: Potting -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">🪴</div>
+      <div class="section-title">
+        Potting Your Stems
+        <small>Do this first, within 1–3 days of receiving</small>
+      </div>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <p><strong>Choose the right pot.</strong> Use a pot with at least one drainage hole. A 4–6 inch pot per stem works well. Terracotta is ideal — it breathes and prevents overwatering.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <p><strong>Use the right soil mix.</strong> Standard cactus/succulent potting mix works, but Epiphyllum prefer slightly richer soil than desert cacti. Mix cactus soil with ~20% perlite and a small handful of orchid bark or coarse sand for best results.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <p><strong>Plant the stem.</strong> Insert the base of each rooted stem about 1–2 inches into the soil. Do not bury the flat leaf-like stem — only the root end goes in. Firm the soil gently around it.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <p><strong>Let it settle.</strong> Wait 24–48 hours before watering for the first time. This lets any minor root disturbance heal and prevents rot.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">5</div>
+        <p><strong>Choose a bright spot.</strong> Place in bright, indirect light — near an east or west-facing window is perfect. Avoid harsh direct afternoon sun, which can scorch the flat stems.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">6</div>
+        <p><strong>Add support if needed.</strong> Stems grow long over time. A stake, trellis, or hanging basket all work great.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 2: Watering -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">💧</div>
+      <div class="section-title">
+        Watering Schedule
+        <small>The #1 cause of death is overwatering — less is more</small>
+      </div>
+    </div>
+
+    <div class="water-grid">
+      <div class="water-card">
+        <div class="season">🌿 Spring & Summer</div>
+        <div class="freq">Every 10–14 days</div>
+        <div class="detail">Active growing season. Water deeply, then let the top half of the soil dry out fully before watering again.</div>
+      </div>
+      <div class="water-card">
+        <div class="season">🍂 Fall</div>
+        <div class="freq">Every 2–3 weeks</div>
+        <div class="detail">Reduce watering as growth slows. Keep soil slightly dry to encourage future blooming.</div>
+      </div>
+      <div class="water-card">
+        <div class="season">❄️ Winter (Rest Period)</div>
+        <div class="freq">Once a month</div>
+        <div class="detail">Minimal water. The plant needs a cool, dry rest period (50–60°F / 10–15°C) to trigger spring blooms.</div>
+      </div>
+      <div class="water-card">
+        <div class="season">🌸 Pre-Bloom</div>
+        <div class="freq">Resume normal watering</div>
+        <div class="detail">When you see new growth or buds forming in late winter/spring, gradually increase watering again.</div>
+      </div>
+    </div>
+
+    <div class="warning">
+      <span>⚠️</span>
+      <div><strong>Golden rule:</strong> Stick your finger 1–2 inches into the soil. If it still feels moist — wait. Only water when the top half of the soil is dry. Never let the plant sit in standing water.</div>
+    </div>
+  </div>
+
+  <!-- Step 3: Care tips -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-icon">☀️</div>
+      <div class="section-title">
+        Light, Climate & Extra Care
+        <small>Thrives indoors and outdoors in the right conditions</small>
+      </div>
+    </div>
+    <div class="tip-list">
+      <div class="tip"><strong>Light:</strong> Bright indirect light indoors. Partial shade outdoors. 4–6 hours of gentle morning sun is ideal.</div>
+      <div class="tip"><strong>Temperature:</strong> Thrives between 50–90°F (10–32°C). Safe in temperate, sub-tropical, and tropical climates. Bring indoors if temperatures drop below 40°F (4°C).</div>
+      <div class="tip"><strong>Humidity:</strong> Tolerates average indoor humidity. Lightly misting the stems in summer is beneficial but not required.</div>
+      <div class="tip"><strong>Fertilizing:</strong> Feed once a month in spring and summer with a low-nitrogen, high-phosphorus fertilizer (like a 10-30-20 orchid fertilizer) to encourage blooms. Stop fertilizing in fall and winter.</div>
+      <div class="tip"><strong>Support:</strong> These stems grow long and pendulous. Use a stake, trellis, or hang them in a basket — they look stunning as a hanging plant.</div>
+      <div class="tip"><strong>Blooming:</strong> Flowers open only at night and last just one evening. They are large (up to 12"), intensely fragrant, and worth staying up for — color varies and is part of the mystery! Blooms typically appear late spring through summer.</div>
+      <div class="tip"><strong>Repotting:</strong> Only repot when root-bound (roots coming out of drainage holes). They bloom best when slightly tight in their pot.</div>
+    </div>
+  </div>
+
+  <!-- Thank you -->
+  <div class="thank-you">
+    <span class="moon">🌙</span>
+    <h3>Thank You for Your Purchase!</h3>
+    <p>
+      It means so much that you chose <strong style="color:var(--accent)">garden_of_green</strong> for your plant journey. These stems were carefully selected and packaged with love — I hope they bring beauty to your space and reward you with their legendary night blooms. 🌸
+    </p>
+    <a href="https://www.ebay.com/usr/garden_of_green" target="_blank" class="review-cta">
+      ⭐ Please leave me a 5-star review on eBay!
+    </a>
+    <p style="font-size:0.82rem; color:rgba(122,156,126,0.7)">
+      Your positive feedback helps a small shop grow — just like your new plant. If you have any questions or concerns about your stems, please reach out <em>before</em> leaving a review and I'll make it right!
+    </p>
+    <div class="footer-brand">
+      Guide by <strong>garden_of_green</strong> · eBay Shop · All care information is accurate for <em>Epiphyllum hookeri</em>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
